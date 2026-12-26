@@ -47,7 +47,28 @@ def extract_data_from_folder(folder: str):
                 else: # Control Group
                     data_info[identifier_count] = dict(file_index=current_file_index, data=current_mat_data[current_file_index], shape=current_mat_data[current_file_index].shape, Diagnosed=0) # 0 for no, does not have ADHD
 
+def anzahl_zeilen_infos(collection: dict):
+    print("Computer, berechne mir paar Infos zu den Zeilenanzahlen der Stichproben")
+    print(collection.keys())
+    id_zeilenlänge_sammlung = []
+    for item in collection:
+        aktuelle_stichprobe = collection[item]
+        # type(aktuelle_stichprobe["shape"]) == <class 'tuple'>
+        #print(aktuelle_stichprobe["shape"])
+        #print(aktuelle_stichprobe["shape"][0])
+        id_zeilenlänge_sammlung.append(dict(id=item, zeilenlänge=aktuelle_stichprobe["shape"][0]))
+    print(id_zeilenlänge_sammlung)
+    print("Computer sortiert...")
+    id_zeilenlänge_sammlung.sort(key=sortByZeilenlänge)
+    for stichprobe in id_zeilenlänge_sammlung:
+        print(stichprobe)
 
+    # kürzeste Probe: Nr. 82 mit 7.983 Zeilen
+    # längste Probe: Nr. 4 mit 43.252 Zeilen
+    # Differenz Zeilenlänge: 35.269 Zeilen
+
+def sortByZeilenlänge(e):
+    return e["zeilenlänge"]
 
 def main():
     #show_record_info(represantative_adhd_record)
@@ -58,6 +79,7 @@ def main():
     extract_data_from_folder(Control_part2)
     print(data_info)
     print(data_info.keys())
+    anzahl_zeilen_infos(data_info)
 
 # Funktion zum Anzeigen von Informationen über die geladenen Datensätze
 def show_record_info(record):
